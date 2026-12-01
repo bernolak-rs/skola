@@ -80,7 +80,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 307.64453125
   },
   "right": {
     "id": "5b33eb44aa43698a",
@@ -188,8 +188,9 @@
   "active": "194351008eb90983",
   "lastOpenFiles": [
     "PDS.md",
-    "AUS2.md",
     "DB.md",
+    "AUS2.md",
+    "Boot dev progress.md",
     "PG.md",
     "Anj.md",
     "AUS2 AI DOKU CLI.md",
@@ -203,7 +204,6 @@
     "Java.md",
     "Learn Git.md",
     "BAkalarka.md",
-    "Boot dev progress.md",
     "PAS.md",
     "Prax.md",
     "AUS.md",

@@ -303,3 +303,85 @@ Interface
 - funckia getSize() -> int
 - getBytes() -> byte[]
 - fromBytes(byte[])
+
+Da sa spravit recovery operacia na trie, ak sa nekorektne ulozi
+
+# Prednaska 10
+## Rozsiritelne hashovanie
+- v operacnej pamati bude dynamicke pole celych cisel namiesto TRIE
+- zdojnasobenie adresara nam prida cifru na binarnej urovni (do pola):
+	- 0, 1 -> 00, 01, 10, 11
+	- poravnavame adresy na zaklade cifry naviac: 1 -> 2
+	- adresy sa posunu na dalsi blok
+- nevyhodou je, ze mozme rozdelit posledny bit a budeme mat maximalnu velkost pola, aj ked tam mame malo zaznamov -> vysoke vyuzitie operacnej pamate
+
+## Linearne hashovanie
+- vyuziva malo RAM, fixna velkost pouzitej pamate
+- drzime si bloky v subore
+- mame pointer na split, ktory drzi miesto ktore budeme dalej rozdelovat (nemusi byt plne)
+- modulo zvacsujeme 2x na druhy hash, aby bloky pripojime na koniec
+- posuvame split pointer po indexe, ak je hash hodnota mensia ako split pointer pouzivame aj druhu hashovaciu funckiu
+- v pamati je split pointer a 1 modulo, pripadne odkaz ne preplnujuce bloky
+- drzime index a z neho si pocitame adresu pomocou velkosti bloku
+- skracujeme na konci a prehashujeme polovicnou hash funkciou toho bloku
+- zvacsovanie a skracovanie nastane pri prekroceni nejakeho skracovacieho/zvacsovacieho faktoru
+	- treba podmienky navrhnut rozumne, da sa to zacyklit xd
+- split prida vzdy jeden blok na koniec, ale mozme splnat podmienku rozsirenia v cykle
+- preplnujuci subor je velmi vyuzity oproti ostatnym hashovacim suborom
+
+## Externe triedenie
+- 2x citam, 2x zapisujem
+- neutriedeny subor -> subor s rastucimi monotoniami -> roztriedeny subor
+- nacitavame do buffru a zapisujeme do monotonie, az kym namame vacsie hodnoty
+	- ked minieme vytvarame novu monotoniu
+## Utriedeny subor
+- mozme nechat medzery, kde bud mozme zapisat alebo lahsie posunieme data a nemusime posuvat vsetky data do konca -> nerobime to kompaktne, vhodne ak robime malo insertov
+- mozme pouzit binarne vyhladavanie, ale!
+- lepsie je interpolacne hladanie, kde namiesto stredu odhadujeme poziciu na zaklade rozsahu klucov, napr.: ± 30% suboru, a skontrolujem vacsi/mensi ako pri bisekcii
+### Nesuvysli utriedeny subor
+- odkazuje sa na dalsi blok zoradenia -> vyhladavanie neefektivne
+
+# Cvicenie 10
+- BIN alebo TXT súbor, z ktorého načítam databázu a v ktorom budem mať riadiace informácie (metadáta).
+- Treba dve inštancie `DynHashFile` – jednu podľa GPS a druhú podľa ID.
+- Nová aplikácia, vyhádzať zbytočné časti ako KDStrom, QuadStrom a podobne.
+- Namiesto stromov tam bude hešovanie, použijeme staré GUI.
+- Treba skrátiť súbor, ak máme na konci prázdny blok. Nesmieme mať prázdny blok na konci.
+- Manažment voľných blokov na disku – buď pamätať adresy, alebo zreťazenie.
+- Vytvoríme triedu, ktorá obsahuje dva POI, pričom držíme informáciu o tom, či sú informácie platné.
+- Pre každú operáciu v dokumentácii napíšeme, koľkokrát pristupujeme do súboru.
+- Výpis na tlačidlo, nie automatizovaný.
+- Výpis spraviť zvlášť pre POI triedy, aby sa to dalo dobre kontrolovať.
+
+# Prednaska 11
+## Indexovy utriedeny subor
+index je suvisly utriedeny a drzi kluc, a odkaz na blok
+blok je nesuvisli utriedeny podla kluca
+
+## B strom
+- podobny ako 2-4 strom, ale na disku a je to m-n strom
+- m-n strom sa neoplati robit v pamati :)
+- mozme konecne robit intervalove vyhladavanie na subore :)
+- 
+## B+ strom
+- mozme implementovat ako 2 subory (B-strom a neutriedeny subor) alebo 2 typy vrcholov v jednom subore (fyzicky su rovnako velke)
+- interne bloky/index nema data, iba kluce. data su na listoch
+
+## Subor s uplnym indexom
+- neutriedeny subor a nad nim si vybudujem take indexy, ake chcem
+
+## R strom
+- najdolezitejsi strom na skusku
+- implementuje sa aj v pamati aj na disku (ako jedina co sme preberali)
+- pravouholnik zvacsujeme tak, aby sme zvacsili najmenej ako sa da
+- zavisle od poradia vkladania prvkov
+- reinsert pri delete na prestava strom na lepsi tvar (ak degeneroval pri insertoch), data su v neutriedenom subore, cize nerobime zbytocne zapisi a citania :)
+### Packed R strom
+### R*
+### R+
+### PR (Priority R tree)
+
+Uz aj toto bude na teste 3 a urcite aj na skuske
+
+# Cvicenie 11
+- spytaj sa na pridanie update do dynhashfile

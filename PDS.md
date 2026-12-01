@@ -486,9 +486,8 @@ select json_serialize(b.doc pretty)
 	where b.doc.Title='APEX';
 ```
 # Kolekcie
-- su zoradene
 VARRAY
-Index By Table
+Index By Table - su zoradene
 Nested Table
 
 **na teste vsetko co sme robili na cviceniach po 5 tyzden (aj xml a json, kolekcie nebudu, iba ako sucast xml a json alebo teoria), smernik tam su**
@@ -656,4 +655,65 @@ agregacne funckie:
 - listagg
 
 
+# Cvicenie 3
+grant ALL on tab to user
 
+all moze byt aj jednotlivo insert, update, delete a select
+
+# Cvicenie 10
+- BLOB, CLOB, NCLOB
+- BFile
+- adresa
+Secure File:
+- sifrovane - wallet - mimo databazy, ak by sme stratili pristup k databaze
+- deduplikacia
+- kompresia
+Basic File:
+
+B+Tree index
+strom, kde listy su zretazene, data su na zoradane na listoch, listy referencuju pomocou rowid, a kluc
+rowid - id, subor, blok, pozicia
+chceme vysoku selektivitu
+
+Hash Index
+
+BitMap
+nizku selektivitu
+
+selektivita - pomer unikatnosti k velkosti mnozine dat
+
+Table access full
+- High water mark - je smernik na posledny blok, podla toho vieme kedy konci TAF
+
+Index range scan
+
+Index unique scan
+- najlepsie ak chceme priamy pristup k zaznamu
+- index musi byt unique
+
+Index full scan - prejde cely index
+Index fast full scan - prejde cely index, bezi paralelne
+Iss - Index Skip Scan - pouziva sa pri nizkej selektivite
+
+Table access by index rowid
+- ked nam chyba atribut v indexe, tak vyuzijeme toto a odkazeme sa na blok pomocou ROWID
+
+ked mame:
+=, unique - IUS
+=, non-unique - IRS
+interval <>, non-unique - IRS
+
+
+1. HashJoin - rozdeli tabulku na buckety, prehladam bucket sekvencne
+2. MergeJoin
+3. NestedLoop
+
+| Join       | IndexPK | indexFK |
+| ---------- | ------- | ------- |
+| HashJoin   | ano     | nie     |
+| MergeJoin  | ano     | ano     |
+| NestedLoop | ano     | nie     |
+
+mame rovnake data, ale aj tak sa pouziju ine metody:
+- rozne statistiky
+- su to heuristiky, hlada sa dostatocne dobre riesenie, nie najlepsie
