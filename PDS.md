@@ -704,9 +704,9 @@ ked mame:
 interval <>, non-unique - IRS
 
 
-1. HashJoin - rozdeli tabulku na buckety, prehladam bucket sekvencne
+1. HashJoin - rozdeli tabulku na buckety, prehladam bucket sekvencne, vhodne ked nemame indexy
 2. MergeJoin
-3. NestedLoop
+3. NestedLoop - vieme pouzit vzdy, ale najhorsie riesenie
 
 | Join       | IndexPK | indexFK |
 | ---------- | ------- | ------- |
@@ -717,3 +717,57 @@ interval <>, non-unique - IRS
 mame rovnake data, ale aj tak sa pouziju ine metody:
 - rozne statistiky
 - su to heuristiky, hlada sa dostatocne dobre riesenie, nie najlepsie
+
+# Cvicenie 11
+DB link
+```sql
+select *
+	from A.B@C
+```
+link je za @
+A je schema/pouzivatel
+B je tabulka
+
+```sql
+select *
+from D.E join
+  F.G@H using (...)
+```
+Podla optimalizatora sa spaja:
+- lokalne
+- na vzdialenom servery (@H)
+
+NL - moze sa pouzit ale najhorsie
+HJ - pouzijeme, ked nemame indexy
+MJ - nemame indexy, lebo nie su na servery
+
+**Deadlock**
+- 2 transakcie cakaju navzajom na seba
+- rozbijeme ho tym ze jednu transakciu zrusime
+
+### Fragmentacia
+- Nemozme vytvorit nic nove
+- Deli sa na:
+	- horizontalna - na urovni riadkov (where clause) - kazdy prvok musi patrit prave do jedneho fragmentu
+	- vertikalna - na urovni stlpcov - kazdy atribut je aspon v jednom fragmente
+	- horizontalno-vertikalna - najskor horizontalne a potom vertikalne
+	- vertikalno-horizontalna - naopak
+
+HV:
+```sql
+F1: where m='Michal'
+F2: where m<>'Michal'
+
+F11: select RC, M, P
+       from OU
+       where M='Michal';
+F12: select RC, ulica, psc, obec
+       from OU
+       where M='Michal';
+
+F21:
+F22:
+
+```
+
+popis datove modelu, generovania, indexov(snazit sa to zlepsit), xml/json

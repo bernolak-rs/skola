@@ -384,4 +384,8 @@ blok je nesuvisli utriedeny podla kluca
 Uz aj toto bude na teste 3 a urcite aj na skuske
 
 # Cvicenie 11
-- spytaj sa na pridanie update do dynhashfile
+- spytaj sa na pridanie update do dynhashfile - mozme
+- spotreba ram pri exporte do csv, je potrebne postupne nacitavat zaznamy a zapisovat ich do csv - mozme aj do dynhashfile
+
+- pre oba subory spravi sekvencny vypis v GUI
+- bolo by dobre pridat testovanie na string

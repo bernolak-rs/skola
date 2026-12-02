@@ -1831,8 +1831,5 @@ alter table p_prispevok
   add suma number
   constraint chk_suma
   check (suma >= 0);
-
-
-
-
 ```
+
